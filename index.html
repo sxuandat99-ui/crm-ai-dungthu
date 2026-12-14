@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=6a21b5fd-4959-4553-bf77-70fd672ff0fc
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crm khách hàng mang đi bán</title>
+<meta name="description" content="Sales BĐS vẫn quản lý khách bằng Google Sheet? CRM AI do Sầm Xuân Đạt tự xây cho nghề môi giới. Dùng thử miễn phí 3 ngày.">
+<meta property="og:title" content="Sales bất động sản dùng Google Sheet đang mất khách hàng từng ngày!">
+<meta property="og:description" content="Khách không mất vì mình kém. Khách mất vì mình quên. Dùng thử CRM AI miễn phí 3 ngày.">
+<meta property="og:image" content="https://samdatcrmaimienphi3ngay.netlify.app/img/mat-trang-1-ty.jpg?v=1">
+<meta property="og:image:width" content="1254">
+<meta property="og:image:height" content="1254">
+<meta property="og:url" content="https://samdatcrmaimienphi3ngay.netlify.app/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F4F5F7; --surface:#fff; --line:#DDE1E6; --fg:#16202A; --muted:#5B6672;
+  --accent:#0F7A6C; --accent-soft:#DDF1EE; --gold:#C9962E; --gold-soft:#FBF3E2;
+  --red:#B42318; --red-soft:#FDECEC;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.07);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:linear-gradient(135deg,#0B5E54 0%,#0F7A6C 45%,#2E9E6E 80%,#D99A3A 130%);color:#fff;padding:24px 0 72px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:40px;position:relative;z-index:1}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:13px}
+.calls{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.top a.call{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:16px}
+h1{font-size:42px;line-height:1.18;font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+.lead{font-size:19px;opacity:.95;max-width:580px;margin-bottom:26px}
+.cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--accent);font-weight:700;font-size:18px;padding:15px 26px;border-radius:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cta:hover{transform:translateY(-1px)}
+.sub-cta{margin-top:12px;font-size:15px;opacity:.88}
+.me{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:26px}
+.me-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:18px}
+.avatar{width:190px;height:190px;border-radius:50%;object-fit:cover;object-position:center top;border:4px solid rgba(255,255,255,.9);flex:none;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.me h3{font-size:26px;font-weight:800;line-height:1.25}
+.me .role{opacity:.9;font-size:15px}
+.badges{list-style:none;padding:0;display:grid;gap:10px}
+.badges li{display:flex;gap:10px;align-items:flex-start;background:rgba(0,0,0,.14);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
+.badges b{display:block;font-size:16px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-40px;position:relative;z-index:2}
+.stat{background:var(--surface);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.stat{padding:18px 16px}
+.stat b{white-space:nowrap;display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;color:var(--accent);line-height:1.15;font-variant-numeric:tabular-nums}
+.stat.gold b{color:var(--gold)}
+.stat span{color:var(--muted);font-size:15px;line-height:1.4;display:block;margin-top:4px}
+section{padding:64px 0 8px}
+h2{font-size:32px;line-height:1.22;font-weight:800;letter-spacing:-.3px;margin-bottom:10px}
+.h2-sub{color:var(--muted);font-size:18px;max-width:680px;margin-bottom:28px}
+.kicker{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+/* achievements */
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.award{background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.award button{border:0;padding:0;background:#111;cursor:zoom-in;display:block;width:100%}
+.award img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.awards{align-items:start}
+.wide-award{margin-bottom:18px}
+.wide-award img{aspect-ratio:auto}
+.wide-award.portrait img{max-height:860px;width:auto;margin:0 auto}
+.award.tall img{aspect-ratio:auto}
+.award .cap{padding:16px 18px}
+.award .cap b{display:block;font-size:18px;line-height:1.35}
+.award .cap span{color:var(--muted);font-size:15px}
+.award-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.award.small{flex-direction:row;align-items:center}
+.award.small button{width:132px;flex:none}
+.award.small img{aspect-ratio:1/1}
+/* gallery 2 cột đều nhau */
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card button{border:0;padding:0;background:#17120e;cursor:zoom-in;display:block;width:100%}
+.card > button,.card .duo{aspect-ratio:4/3}
+.card button{position:relative;overflow:hidden}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.card button,.card .duo{background:var(--surface)}
+.card img[src*="lumi-hanoi"],.card img[src*="ninety"],.card img[src*="sola-park"],.card img[src*="bang-vang"],.card img[src*="le-vinh-danh"]{object-position:center top}
+.card .duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#17120e}
+.card .duo button{height:100%}
+.card .cap{padding:14px 16px}
+.card .cap b{display:block;font-size:17px;line-height:1.35}
+.card .cap span{color:var(--muted);font-size:14px}
+/* câu chuyện mất khách – nền trắng cho dễ đọc */
+.story{background:#fff;color:#2C3742;padding:84px 0 88px;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story .col{max-width:720px;margin:0 auto}
+.story .kicker{color:#C0392B}
+.story h2{color:#16202A;font-size:38px;line-height:1.22;margin:6px 0 30px}
+.story h2 .loss{color:#C62828}
+.story p{font-size:19px;line-height:1.75;margin:0 0 18px;color:#2C3742}
+.story p b{color:#16202A}
+.yr{display:inline-block;font-weight:800;font-size:14px;letter-spacing:.5px;padding:4px 10px;border-radius:999px;background:#FDF0E5;border:1px solid #F2D2B8;color:#9A4A16;margin:22px 0 10px}
+.gone{font-size:30px;font-weight:800;color:#C62828;margin:30px 0 26px;line-height:1.25}
+.big-loss{margin:36px 0;padding:30px 26px;border-radius:20px;background:#FFF1EF;border:1px solid #F6C9C2;text-align:center}
+.big-loss b{display:block;font-size:clamp(68px,14vw,128px);line-height:1;font-weight:800;color:#C62828;letter-spacing:-2px}
+.big-loss span{display:block;margin-top:12px;font-size:17px;color:#7A2A20}
+.notit{list-style:none;padding:0;margin:26px 0 14px;display:grid;gap:8px}
+.notit li{font-size:20px;color:#7A8592;text-decoration:line-through;text-decoration-color:rgba(198,40,40,.6);text-decoration-thickness:2px}
+.truth{font-size:24px;font-weight:800;color:#16202A;line-height:1.4;margin:0 0 30px}
+.pull{margin:44px 0;padding:6px 0 6px 24px;border-left:4px solid #C62828;font-size:28px;line-height:1.35;font-weight:800;color:#16202A}
+.pull small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:10px}
+.warn{margin-top:40px;padding:28px;border-radius:20px;background:#FFF6F4;border:1px solid #F6C9C2}
+.warn h3{font-size:25px;line-height:1.3;color:#16202A;margin-bottom:12px}
+.warn p{font-size:18px}
+.cta.dark{background:#C62828;color:#fff;box-shadow:0 10px 24px rgba(198,40,40,.22);margin-top:8px}
+/* pains */
+.intro{background:var(--surface);border-radius:18px;padding:24px;box-shadow:var(--shadow);font-size:18px;margin-bottom:18px;border-left:5px solid var(--accent)}
+.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pain{background:var(--surface);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.pain h3{font-size:19px;font-weight:700;margin-bottom:6px;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+.pain h3 i{font-style:normal;flex:none;width:28px;height:28px;border-radius:8px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-size:15px;font-weight:800}
+.pain p{color:#2C3742}
+.pain.wide{grid-column:1/-1}
+/* solution */
+.sol{background:linear-gradient(160deg,#0B5E54,#0F7A6C);color:#fff;border-radius:24px;padding:34px}
+.sol h2{color:#fff}
+.sol .h2-sub{color:rgba(255,255,255,.88)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.feat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px;display:flex;gap:14px}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:22px;flex:none}
+.feat h3{font-size:18px;font-weight:700;margin-bottom:2px}
+.feat p{opacity:.9;font-size:16px}
+.feat.wide{grid-column:1/-1}
+/* quote */
+.quote{text-align:center;padding:56px 20px 8px}
+.quote blockquote{font-size:30px;font-weight:800;line-height:1.3;max-width:760px;margin:0 auto;letter-spacing:-.3px}
+.quote blockquote em{font-style:normal;color:var(--accent)}
+/* signup */
+.signup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;background:var(--surface);border-radius:24px;padding:34px;box-shadow:var(--shadow);border:2px solid var(--accent-soft)}
+.gifts{list-style:none;padding:0;display:grid;gap:12px;margin-top:16px}
+.gifts li{display:flex;gap:12px;align-items:flex-start}
+.gifts li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.zalo{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--accent-soft);color:var(--accent);font-weight:700;padding:11px 16px;border-radius:12px;text-decoration:none}
+form label{display:block;font-weight:600;font-size:16px;margin:0 0 6px}
+form .f{margin-bottom:16px}
+form input[type=text],form input[type=tel]{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--fg)}
+form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);margin-bottom:18px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.btn{width:100%;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:19px;padding:16px;border:0;border-radius:14px;cursor:pointer}
+.btn:hover{background:#0B6A5D}
+.btn[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--red);font-size:15px;margin-top:10px;min-height:1em}
+.back{margin-top:14px;font-size:15px;color:var(--muted);text-align:center}
+.back a{color:var(--accent);font-weight:600}
+footer{padding:48px 0 36px;color:var(--muted);font-size:15px;text-align:center}
+footer a{color:var(--accent);font-weight:600;text-decoration:none}
+.hidden{display:none}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{width:min(94vw,960px);height:min(88vh,960px);object-fit:contain;border-radius:10px}
+@media (max-width:860px){
+  h1{font-size:31px}.lead{font-size:18px}
+  .hero{padding-bottom:60px}.top{margin-bottom:26px}
+  .hero-grid,.signup,.awards,.award-row,.pains,.feats{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .signup,.sol{padding:22px}
+  h2{font-size:26px}section{padding-top:48px}
+  .stat b{font-size:24px}
+  .quote blockquote{font-size:24px}
+  .wrap{padding:0 16px}
+  .award.small button{width:110px}
+  .avatar{width:170px;height:170px}
+  .lg-only{display:none}
+  .story{padding:56px 0 60px}
+  .story h2{font-size:28px;margin-bottom:22px}
+  .story p{font-size:18px;line-height:1.7}
+  .gone{font-size:24px}
+  .notit li{font-size:18px}
+  .truth{font-size:21px}
+  .pull{font-size:22px;padding-left:18px}
+  .warn{padding:20px}
+  .warn h3{font-size:21px}
+  .big-loss{padding:24px 16px}
+  .gal{gap:10px}
+  .card{border-radius:14px}
+  .card .cap{padding:10px 10px 12px}
+  .card .cap b{font-size:14px;line-height:1.3}
+  .card .cap span{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
+  .logo{white-space:nowrap;font-size:16px}
+  .top{align-items:flex-start}
+  .top a.call{font-size:14px;padding:7px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><i>AI</i> <span><span class="lg-only">CRM AI · </span>Sầm Xuân Đạt</span></div>
+      <div class="calls"><a class="call" href="tel:0869203471">📞 0869 203 471</a><a class="call" href="tel:0832533892">📞 0832 533 892</a></div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Nghiên cứu trang này chậm và sâu sắc nhé 👇</span>
+        <h1>Sales bất động sản dùng Google Sheet đang mất khách hàng từng ngày!</h1>
+        <p class="lead">Em là <b>Sầm Xuân Đạt</b>, làm sales BĐS nhiều năm và cũng từng "sống" trong Google Sheet giống nhiều anh chị trong nghề. Vì chịu đủ nỗi đau mất khách, em tự xây <b>CRM AI</b>: công cụ quản lý khách dành riêng cho nghề môi giới.</p>
+        <a class="cta" href="#dang-ky">Dùng thử miễn phí 3 ngày →</a>
+        <p class="sub-cta">Chỉ cần tên và số điện thoại · Không cần cài đặt · Dùng được trên điện thoại</p>
+      </div>
+      <aside class="me">
+        <div class="me-head">
+          <img class="avatar" src="img/dat.jpg?v=2" alt="Sầm Xuân Đạt" width="190" height="190">
+          <div><h3>Sầm Xuân Đạt</h3><div class="role"><b style="font-weight:700">Chuyên viên tư vấn bất động sản</b><br>Nhiều năm quản lý khách hàng bằng CRM → tạo ra giao dịch đột biến</div></div>
+        </div>
+        <ul class="badges">
+          <li>🏆 <span><b>Chiến binh xuất sắc nhất tháng · DNP Property</b>Top 2 tháng 7 · Top 3 tháng 12</span></li>
+          <li>💎 <span><b>Chiến binh Bạch Kim 2024</b>Mai Việt Land · Vượt chỉ tiêu 423%</span></li>
+          <li>🏙️ <span><b>Chốt 12 căn The Ninety Complex</b>90 Đường Láng · Vinh danh Bảng Vàng DNP</span></li>
+          <li>🥇 <span><b>Chiến binh Bảng Vàng</b>Mai Việt Land · Vinhomes Global Gate, căn trị giá 19,999 tỷ</span></li>
+          <li>🏢 <span><b>20 giao dịch dự án Lumi Hà Nội</b>cùng đội kinh doanh</span></li>
+          <li>🌆 <span><b>10 giao dịch The Sola Park</b>Imperia Smart City · Chiến binh Bảng Vàng Mai Việt Land</span></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<section class="story" id="cau-chuyen">
+  <div class="wrap"><div class="col">
+    <span class="kicker">Câu chuyện thật của em</span>
+    <h2>😢 <span class="loss">Mất trắng hơn 1 tỷ hoa hồng</span> chỉ vì dùng Google Sheet… Thực sự em đã khóc mọi người ạ.</h2>
+
+    <p>Em không biết có anh chị sales bất động sản nào từng trải qua cảm giác này chưa…</p>
+
+    <span class="yr">2023 · SOHO TÂY HỒ – CAPITALAND</span>
+    <p>Năm 2023, em bán dự án Shophouse SOHO Tây Hồ – Capitaland. Khách hàng thời điểm đó rất chất lượng: khách thật, nhu cầu thật. Em may mắn chốt thành công <b>2 giao dịch, tổng giá trị hơn 30 tỷ đồng</b>.</p>
+    <p>Em lưu toàn bộ khách hàng vào Google Sheet, nghĩ đơn giản rằng cứ có data là em sẽ còn cơ hội chăm sóc, bán hàng về sau.</p>
+    <p>Nhưng rồi data ngày càng nhiều, bộ nhớ đầy, em đã <b>xoá một số tệp khách hàng cũ để "nhẹ máy"</b>. Lúc đó em chẳng nghĩ gì nhiều, vì cứ nghĩ khách cũ rồi, sau này cần thì tìm lại cũng được.</p>
+
+    <span class="yr">2024 · VINHOMES CỔ LOA – ĐÔNG ANH</span>
+    <p>💔 Cho đến năm 2024, khi Vinhomes Cổ Loa – Đông Anh bắt đầu mở bán, em tìm lại tệp khách Soho Tây Hồ năm xưa để gọi chăm sóc.</p>
+    <p class="gone">Nhưng không còn nữa.</p>
+    <p>Những file khách hàng em từng bỏ tiền quảng cáo, từng gọi điện hàng giờ, từng tư vấn từng căn, từng theo đuổi… <b>đã bị xoá vĩnh viễn.</b> Em không thể tìm lại được.</p>
+    <p>Đau nhất là sau đó, em gọi được cho một cô khách hàng cũ trong tệp Soho. Cô kể rằng đã mua 2 căn thấp tầng tại Vinhomes Cổ Loa, gần hồ…</p>
+
+    <div class="big-loss"><b>50 TỶ</b><span>2 căn thấp tầng Vinhomes Cổ Loa. Khách cũ của em, nhưng đã mua qua người khác. 😭</span></div>
+
+    <p>Em ngồi lặng người.</p>
+    <ul class="notit">
+      <li>Không phải khách không có tiền.</li>
+      <li>Không phải khách không có nhu cầu.</li>
+      <li>Không phải dự án không tốt.</li>
+      <li>Cũng không phải em không có khả năng bán hàng.</li>
+    </ul>
+    <p class="truth">Mà đơn giản, em đã đánh mất chính khách hàng của mình từ trước đó.</p>
+    <p>Nếu ngày ấy em còn lưu được data, nếu em có hệ thống nhắc lịch chăm sóc, nếu em gọi lại đúng thời điểm… <b>có lẽ giao dịch ấy đã thuộc về em.</b></p>
+    <p>😔 Nghề sales bất động sản đã quá nhiều áp lực. Chạy quảng cáo, gọi điện, tìm khách, dẫn khách đi xem nhà, theo khách hàng tháng trời… Để rồi chỉ <b>một lần quên, một lần mất data, một lần không gọi lại đúng lúc</b>, tất cả công sức có thể trở thành con số 0.</p>
+
+    <blockquote class="pull">Khách hàng không mất đi. Họ chỉ đang bị chúng ta bỏ quên.<small>Điều em nhận ra sau nhiều năm nghiên cứu, sử dụng và vận hành các phần mềm CRM cho bất động sản.</small></blockquote>
+
+    <p>Một người sales có thể mất cả giao dịch hàng tỷ đồng chỉ vì không có hệ thống quản lý khách hàng đủ tốt. Vì vậy, năm 2026 em bắt đầu xây dựng <b>CRM bất động sản tích hợp AI</b>: lưu trữ data an toàn, nhắc lịch chăm sóc, theo dõi nhu cầu và không bỏ sót bất kỳ cơ hội nào.</p>
+    <p>Em làm sản phẩm này không chỉ vì muốn bán phần mềm. Mà vì em đã từng trải qua cảm giác <b>nhìn khách hàng của em mua nhà từ người khác</b>, trong khi chính em đã từng có cơ hội bán cho họ.</p>
+
+    <div class="warn">
+      <h3>💔 Đừng để những khách hàng anh chị đã vất vả tìm kiếm biến mất chỉ vì một file Google Sheet.</h3>
+      <p>Khách hôm nay chưa mua, chưa chắc ngày mai họ không mua. Một khách từng quan tâm có thể 6 tháng, 1 năm, thậm chí 3 năm sau mới xuống tiền. Nhưng nếu anh chị không lưu trữ, không chăm sóc, không có hệ thống nhắc nhớ… <b>thì đến lúc khách xuống tiền, họ sẽ mua của người khác.</b></p>
+      <p>Anh chị nào đang quản lý hàng trăm, hàng nghìn khách bằng Excel / Google Sheet, hãy thử thay đổi cách quản lý trước khi một cơ hội lớn nữa bị bỏ lỡ. 🥹</p>
+      <a class="cta dark" href="#dang-ky">Giữ khách của anh chị ngay · dùng thử miễn phí 3 ngày →</a>
+    </div>
+  </div></div>
+</section>
+
+<div class="wrap">
+
+  <section id="noi-dau">
+    <span class="kicker">5 nỗi đau của sales BĐS</span>
+    <h2>Ai trong nghề cũng từng gặp</h2>
+    <p class="intro">Nếu anh chị vẫn đang quản lý khách bằng Excel / Google Sheet, chắc chắn đã gặp ít nhất một trong 5 nỗi đau này. Câu chuyện của em ở trên chỉ là nỗi đau số 5.</p>
+    <div class="pains">
+      <div class="pain"><h3><i>1</i>Khách nóng nguội dần vì quên gọi lại</h3><p>Hẹn khách "tuần sau em gửi bảng giá". Tuần sau mải đi dẫn khách khác, quên mất. Khách đó mua qua người khác.</p></div>
+      <div class="pain"><h3><i>2</i>File càng dài càng không dám mở</h3><p>Vài nghìn dòng, mỗi người tô một màu, mỗi lúc ghi chú một kiểu. Muốn tìm một khách phải Ctrl+F mấy lần.</p></div>
+      <div class="pain"><h3><i>3</i>Không nhớ đã nói gì với khách</h3><p>Khách gọi lại hỏi "hôm trước em báo căn nào nhỉ?", anh chị lại phải lục Zalo, lục sổ, lục file mà vẫn không ra.</p></div>
+      <div class="pain"><h3><i>4</i>Không biết nên ưu tiên ai</h3><p>Có cả nghìn số mà không biết hôm nay nên gọi ai trước. Gọi lung tung, mệt mà không ra booking.</p></div>
+      <div class="pain wide"><h3><i>5</i>Data là tài sản nhưng rất dễ mất</h3><p>Share file cho cộng tác viên là coi như share cả kho khách. Lỡ tay xóa nhầm, lỡ ai đó tải về, công sức mấy năm bay mất.</p></div>
+    </div>
+  </section>
+
+  <section id="thanh-tich">
+    <span class="kicker">Thành tích liên tục</span>
+    <h2>Những kết quả nhỏ nhỏ khi vận hành CRM tốt</h2>
+    <p class="h2-sub">Kết quả thật, ghi nhận bởi Mai Việt Land và DNP Property. Bấm vào ảnh để xem rõ hơn.</p>
+    <div class="gal">
+      <figure class="card">
+        <button type="button" data-full="img/chien-binh-bach-kim-2024.jpg" aria-label="Xem ảnh Chiến binh Bạch Kim 2024"><img src="img/chien-binh-bach-kim-2024.jpg" alt="Sân khấu Mai Việt Land: Tự hào vinh danh Chiến binh Bạch Kim 2024, Mr. Sầm Xuân Đạt, Phòng kinh doanh 5, vượt chỉ tiêu 423%" loading="lazy"></button>
+        <figcaption class="cap"><b>Chiến binh Bạch Kim 2024 · Vượt chỉ tiêu 423%</b><span>Mai Việt Land · Phòng kinh doanh 5</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/ninety-complex-12-can.jpg" aria-label="Xem ảnh 12 căn The Ninety Complex"><img src="img/ninety-complex-12-can.jpg" alt="Ghép 9 poster Vinh danh Bảng Vàng DNP Property: Sầm Xuân Đạt, Phòng kinh doanh D1, giao dịch thành công căn hộ The Ninety Complex" loading="lazy"></button>
+        <figcaption class="cap"><b>Chốt 12 căn The Ninety Complex</b><span>90 Đường Láng · Bảng Vàng DNP Property</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/sola-park-hinode-bang-vang.jpg" aria-label="Xem ảnh giao dịch The Sola Park và The Wisteria Hinode"><img src="img/sola-park-hinode-bang-vang.jpg" alt="Ghép 11 poster Chiến binh Bảng Vàng Mai Việt Land: Sầm Xuân Đạt giao dịch thành công Imperia Smart City – The Sola Park và The Wisteria Hinode" loading="lazy"></button>
+        <figcaption class="cap"><b>10 giao dịch The Sola Park + The Wisteria Hinode</b><span>Chiến binh Bảng Vàng Mai Việt Land</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/chien-binh-bang-vang.jpg" aria-label="Xem ảnh Chiến binh Bảng Vàng Mai Việt Land"><img src="img/chien-binh-bang-vang.jpg" alt="Mai Việt Land vinh danh Chiến binh Bảng Vàng: giao dịch thành công Vinhomes Global Gate, mã căn AD9-10, trị giá 19,999 tỷ" loading="lazy"></button>
+        <figcaption class="cap"><b>Vinhomes Global Gate · 19,999 tỷ</b><span>Chiến binh Bảng Vàng Mai Việt Land · căn AD9-10</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/vinh-danh-dnp-top3-thang12.jpg" aria-label="Xem ảnh vinh danh Top 3 tháng 12 DNP Property"><img src="img/vinh-danh-dnp-top3-thang12.jpg" alt="Tự hào vinh danh: Chiến binh xuất sắc nhất tháng 12, DNP Property: Top 1 Mr. Văn Khánh, Top 2 Mr. Minh Hiệp, Top 3 Mr. Xuân Đạt" loading="lazy"></button>
+        <figcaption class="cap"><b>Top 3 Chiến binh xuất sắc tháng 12</b><span>DNP Property vinh danh</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/vinh-danh-dnp-top2.jpg" aria-label="Xem ảnh vinh danh Top 2 DNP Property"><img src="img/vinh-danh-dnp-top2.jpg" alt="Tự hào vinh danh: Chiến binh xuất sắc nhất tháng 7, Mr. Xuân Đạt, Top 2, DNP Property" loading="lazy"></button>
+        <figcaption class="cap"><b>Top 2 Chiến binh xuất sắc tháng 7</b><span>DNP Property vinh danh</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/le-vinh-danh-cuoi-nam.jpg" aria-label="Xem ảnh các lễ vinh danh"><img src="img/le-vinh-danh-cuoi-nam.jpg" alt="Sầm Xuân Đạt nhận bằng Tự hào vinh danh cùng đồng đội tại lễ tổng kết Phòng kinh doanh 5 năm 2023 và Year End Party Mai Việt Land, danh hiệu Chiến binh xuất sắc" loading="lazy"></button>
+        <figcaption class="cap"><b>Nhận bằng tại các lễ tổng kết</b><span>Phòng KD5 năm 2023 · Chiến binh xuất sắc Mai Việt Land</span></figcaption>
+      </figure>
+      <figure class="card">
+        <button type="button" data-full="img/lumi-hanoi.jpg" aria-label="Xem ảnh Lumi Hà Nội"><img src="img/lumi-hanoi.jpg" alt="Mai Việt Land – Lumi Hanoi: TPKD Hải Sơn, Mr. Đình Hiệu, Ms. Ngọc Tiên, Mr. Sầm Đạt; 09 giao dịch, 44,555 tỷ tiền hàng; Kinh doanh 5 – Khối MV2" loading="lazy"></button>
+        <figcaption class="cap"><b>Lumi Hà Nội · tổng 20 giao dịch</b><span>Một đợt: 09 giao dịch · 44,555 tỷ tiền hàng · KD5 – Khối MV2</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <section id="giai-phap">
+    <div class="sol">
+      <span class="kicker" style="color:#BFF0E6">Giải pháp</span>
+      <h2>CRM AI: công cụ em tự xây cho chính nghề sales BĐS</h2>
+      <p class="h2-sub">Em làm ra CRM AI vì chính em đã chịu hết 5 nỗi đau trên.</p>
+      <div class="feats">
+        <div class="feat"><div class="ic">🔔</div><div><h3>Nhắc lịch chăm sóc tự động</h3><p>Đến hẹn là báo, không bỏ sót khách nào.</p></div></div>
+        <div class="feat"><div class="ic">📂</div><div><h3>Mỗi khách một hồ sơ</h3><p>Nhu cầu, tài chính, dự án quan tâm, lịch sử trao đổi đều nằm ở một chỗ.</p></div></div>
+        <div class="feat"><div class="ic">🤖</div><div><h3>AI hỗ trợ</h3><p>Phân loại khách nóng, ấm, lạnh, gợi ý nên gọi ai trước, soạn sẵn tin nhắn chăm sóc.</p></div></div>
+        <div class="feat"><div class="ic">🔍</div><div><h3>Tìm khách trong vài giây</h3><p>Lọc theo dự án, ngân sách, khu vực, trạng thái.</p></div></div>
+        <div class="feat wide"><div class="ic">🔒</div><div><h3>Data là của anh chị</h3><p>Phân quyền rõ ràng, cộng tác viên chỉ thấy phần được giao.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote">
+    <blockquote>Làm sales, khách không mất vì mình kém.<br><em>Khách mất vì mình quên.</em></blockquote>
+  </div>
+
+  <section id="dang-ky">
+    <div class="signup">
+      <div>
+        <span class="kicker">Dùng thử miễn phí</span>
+        <h2>Anh chị em sales muốn dùng thử?</h2>
+        <p class="h2-sub" style="margin-bottom:0">Để lại tên và số điện thoại là vào dùng ngay 3 ngày. Muốn em demo trực tiếp thì anh chị nhắn Zalo nhé.</p>
+        <ul class="gifts">
+          <li><i>1</i><span><b>Dùng đủ chức năng</b> trong 3 ngày, không mất phí.</span></li>
+          <li><i>2</i><span><b>30 khách mẫu</b> có sẵn để thử lịch gọi, phễu, báo cáo.</span></li>
+          <li><i>3</i><span>Em <b>demo và hướng dẫn qua Zalo</b> nếu anh chị cần.</span></li>
+          <li><i>4</i><span>Anh chị <b>dùng ngon</b>, mua thì <b>em hỗ trợ</b> nhé.</span></li>
+        </ul>
+        <a class="zalo" href="https://zalo.me/0869203471" target="_blank" rel="noopener">💬 Nhắn Zalo để được demo trực tiếp</a>
+        <p style="margin-top:12px;color:var(--muted);font-size:16px">Hoặc gọi: <a href="tel:0869203471" style="color:var(--accent);font-weight:700;text-decoration:none">0869 203 471</a> · <a href="tel:0832533892" style="color:var(--accent);font-weight:700;text-decoration:none">0832 533 892</a></p>
+      </div>
+      <div>
+        <!-- Netlify Forms: danh sách đăng ký xem ở Netlify → Forms → "dang-ky-dung-thu" -->
+        <form id="f" name="dang-ky-dung-thu" method="POST" data-netlify="true" netlify-honeypot="web" novalidate>
+          <input type="hidden" name="form-name" value="dang-ky-dung-thu">
+          <p class="hidden"><label>Không điền ô này <input name="web"></label></p>
+          <div class="f"><label for="ten">Họ và tên</label><input id="ten" name="ten" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An" required></div>
+          <div class="f"><label for="sdt">Số điện thoại</label><input id="sdt" name="sdt" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ví dụ: 0912 345 678" required></div>
+          <input type="hidden" name="nguon" id="nguon">
+          <label class="consent"><input type="checkbox" id="ok" checked> <span>Tôi đồng ý để anh Sầm Xuân Đạt liên hệ qua điện thoại / Zalo để hướng dẫn dùng phần mềm và tư vấn bất động sản.</span></label>
+          <button class="btn" id="go" type="submit">Vào dùng thử ngay →</button>
+          <div class="err" id="err" role="alert"></div>
+        </form>
+        <p class="back hidden" id="back">Anh chị đã đăng ký rồi · <a href='/app'>Vào CRM dùng thử →</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">© Sầm Xuân Đạt · CRM AI cho sales BĐS · <a href="tel:0869203471">0869 203 471</a> · <a href="tel:0832533892">0832 533 892</a> · <a href="https://zalo.me/0869203471" target="_blank" rel="noopener">Zalo</a><br>Thông tin đăng ký chỉ dùng để liên hệ hướng dẫn, không chia sẻ cho bên thứ ba.</div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Ảnh phóng to"><img alt=""></div>
+<script src="trial-config.js"></script>
+<script>
+// Đo lượt truy cập: mỗi phiên mở trang gửi 1 lượt về Google Sheet (không gửi tên / số điện thoại).
+(function(){
+  var url = window.CRM_TRIAL_SERVER; if (!url || !window.fetch) return;
+  try { if (sessionStorage.getItem("v-gioithieu")) return; sessionStorage.setItem("v-gioithieu", "1"); } catch(e){}
+  var dev = ""; try { dev = localStorage.getItem("crm-dev") || ""; if (!dev) { dev = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem("crm-dev", dev); } } catch(e){}
+  var src = "Trực tiếp";
+  try {
+    var q = new URLSearchParams(location.search), utm = q.get("utm_source") || (q.get("fbclid") ? "Facebook" : "");
+    var ref = document.referrer ? new URL(document.referrer).hostname : "";
+    if (utm) src = utm;
+    else if (ref && ref !== location.hostname) src = /facebook|fb\.|messenger/i.test(ref) ? "Facebook" : /zalo/i.test(ref) ? "Zalo" : /google/i.test(ref) ? "Google" : /tiktok/i.test(ref) ? "TikTok" : /youtube/i.test(ref) ? "YouTube" : ref.replace(/^www\./, "");
+  } catch(e){}
+  var tb = /iPad|Tablet/i.test(navigator.userAgent) ? "Máy tính bảng" : /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Điện thoại" : "Máy tính";
+  fetch(url + (url.indexOf("?") < 0 ? "?" : "&") + "action=visit&page=" + encodeURIComponent("Trang giới thiệu") + "&nguon=" + encodeURIComponent(src) + "&tb=" + encodeURIComponent(tb) + "&dev=" + encodeURIComponent(dev), { mode: "no-cors" }).catch(function(){});
+})();
+</script>
+
+<script>
+(function(){
+  var KEY = "crm-lead";
+  function get(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } }
+  function set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  if (get()) document.getElementById("back").classList.remove("hidden");
+  try { document.getElementById("nguon").value = (new URLSearchParams(location.search).get("utm_source") || document.referrer || "truc-tiep").slice(0, 200); } catch(e){}
+
+  // Nút "Dùng thử" cuộn xuống form (chạy được cả khi trang nằm trong khung)
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var t = document.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function(){ var i = document.getElementById("ten"); if (i && t.id === "dang-ky") i.focus({ preventScroll: true }); }, 500);
+    });
+  });
+  // Phóng to ảnh thành tích
+  var lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+  document.querySelectorAll("[data-full]").forEach(function(b){
+    b.addEventListener("click", function(){ lbImg.src = b.dataset.full; lbImg.alt = b.querySelector("img").alt; lb.classList.add("on"); });
+  });
+  lb.addEventListener("click", function(){ lb.classList.remove("on"); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") lb.classList.remove("on"); });
+
+  var f = document.getElementById("f"), err = document.getElementById("err"), btn = document.getElementById("go");
+  function phone(v){ var d = (v || "").replace(/\D/g, ""); if (d.indexOf("84") === 0 && d.length === 11) d = "0" + d.slice(2); if (d.length === 9) d = "0" + d; return /^0[35789]\d{8}$/.test(d) ? d : ""; }
+  f.addEventListener("submit", function(e){
+    e.preventDefault(); err.textContent = "";
+    var ten = f.ten.value.trim().replace(/\s+/g, " "), sdt = phone(f.sdt.value);
+    if (ten.length < 2) { err.textContent = "Anh chị nhập giúp họ tên nhé."; f.ten.focus(); return; }
+    if (!sdt) { err.textContent = "Số điện thoại chưa đúng. Nhập 10 số, ví dụ 0912345678."; f.sdt.focus(); return; }
+    if (!document.getElementById("ok").checked) { err.textContent = "Anh chị tích đồng ý để em liên hệ hướng dẫn nhé."; return; }
+    f.sdt.value = sdt; btn.disabled = true; btn.textContent = "Đang mở CRM…";
+    var body = new URLSearchParams(new FormData(f)).toString();
+    // Mỗi số điện thoại có 3 ngày dùng thử tính từ lần đăng ký ĐẦU TIÊN của số đó (đăng ký lại không cộng thêm ngày).
+    // Có máy chủ (trial-config.js): hỏi máy chủ ngày đăng ký đầu tiên của số này / máy này, lấy ngày sớm nhất.
+    var dev = ""; try { dev = localStorage.getItem("crm-dev") || ""; if (!dev) { dev = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem("crm-dev", dev); } } catch(e){}
+    function askServer(){
+      var url = window.CRM_TRIAL_SERVER; if (!url) return Promise.resolve(0);
+      var q = url + (url.indexOf("?") < 0 ? "?" : "&") + "action=register&sdt=" + encodeURIComponent(sdt) + "&ten=" + encodeURIComponent(ten) + "&dev=" + encodeURIComponent(dev) + "&nguon=" + encodeURIComponent(f.nguon.value || "");
+      var timeout = new Promise(function(r){ setTimeout(function(){ r(0); }, 7000); });
+      return Promise.race([fetch(q).then(function(r){ return r.json(); }).then(function(d){ return Number(d && d.at) || 0; }).catch(function(){ return 0; }), timeout]);
+    }
+    var done = function(){
+      var all = {}; try { all = JSON.parse(localStorage.getItem("crm-leads") || "{}") || {}; } catch(e){}
+      var at = Number(all[sdt]) > 0 ? Number(all[sdt]) : Date.now();
+      askServer().then(function(sv){
+        if (sv > 0 && sv < at) at = sv;
+        all[sdt] = at; try { localStorage.setItem("crm-leads", JSON.stringify(all)); } catch(e){}
+        set({ ten: ten, sdt: sdt, at: at }); location.href = "app.html";
+      });
+    };
+    // Nơi ghi chính: Google Sheet (askServer trong done). Netlify Forms chỉ là bản sao phụ: gửi thử, lỗi cũng bỏ qua.
+    var nf = location.hostname.indexOf("netlify") >= 0
+      ? fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body }).catch(function(){})
+      : Promise.resolve();
+    nf.then(done, done);
+  });
+})();
+</script>
+</body>
+</html>
+
